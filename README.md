@@ -18,7 +18,7 @@ csv string with comma delimiter, RFC-style double quotes and CRLF/LF; mappings [
 
 ## Boundaries
 
-Does not evaluate formulas or infer data types. Output CSV is text; if spreadsheet-safe mode enabled, leading formula-like text is prefixed with apostrophe. Numeric fields remain numeric.
+Does not evaluate formulas or infer data types. Output CSV is text; if spreadsheet-safe mode enabled, leading formula-like text is prefixed with apostrophe. Numeric fields remain numeric. Integer mappings accept only decimal spellings that represent an exact JavaScript safe integer (including exact exponent notation); they reject fractions that would round to integers. If formula protection makes two target headers identical, rename a target or select raw mode. Raw mode is intended for machine processing, not untrusted spreadsheet imports.
 
 Data is synthetic in the examples. Everything runs locally, no network requests or persistent storage. JSON numbers use JavaScript number semantics.
 

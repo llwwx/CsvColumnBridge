@@ -8,5 +8,6 @@ $("run").onclick=run;$("fixture").onclick=()=>setSample(samples.fixture);$("vari
 $("download").onclick=()=>last&&save("report.json","application/json",JSON.stringify(last,null,2));$("artifact").onclick=()=>last?.artifact&&save(last.artifact.name,last.artifact.type,last.artifact.content);
 $("file").addEventListener("change",async()=>{const f=$("file").files[0];if(!f)return;try{need(f.size<=3000000,"File exceeds 3 MB");field.value=await f.text();run()}catch(e){last=null;status.textContent="File rejected: "+e.message;$("download").disabled=true;$("artifact").disabled=true;}});window.analyze=analyze;
 function syncEditor(data){$("rawcsv").value=data.csv??"";}
+$("rawcsv").addEventListener("input",()=>{$("download").disabled=true;$("artifact").disabled=true;last=null;status.textContent="CSV edited · apply raw CSV";});
 $("applyRaw").onclick=()=>{try{const d=JSON.parse(field.value);d.csv=$("rawcsv").value;field.value=JSON.stringify(d,null,2);run();}catch(e){status.textContent="Invalid JSON mapping";}};
 setSample(samples.fixture);

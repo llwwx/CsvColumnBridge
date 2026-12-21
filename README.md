@@ -1,5 +1,7 @@
 # CsvColumnBridge
 
+[![CI](https://github.com/llwwx/CsvColumnBridge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/CsvColumnBridge/actions/workflows/ci.yml)
+
 > Transform messy exports into a checked downstream schema.
 
 ![Actual local browser screenshot](assets/demo.png)

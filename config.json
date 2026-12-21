@@ -1,0 +1,16 @@
+{
+  "type": "select",
+  "label": "Text output policy",
+  "options": [
+    [
+      "safe",
+      "Spreadsheet-safe text"
+    ],
+    [
+      "raw",
+      "Raw text"
+    ]
+  ],
+  "default": "safe",
+  "alternate": "raw"
+}

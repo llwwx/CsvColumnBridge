@@ -1,0 +1,1 @@
+{"csv": "sample,score,remark\na,no,\"bad\"\nb,0.72,=1+1", "mappings": [{"source": "sample", "target": "id", "type": "text"}, {"source": "score", "target": "confidence", "type": "number"}, {"source": "remark", "target": "note", "type": "text"}], "skip_invalid": true}

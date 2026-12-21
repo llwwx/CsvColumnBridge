@@ -1,0 +1,1 @@
+{"csv": "sample,score,remark\r\na,0.91,\"clear, bright\"\r\nb,0.72,\"two\nlines\"", "mappings": [{"source": "sample", "target": "id", "type": "text"}, {"source": "score", "target": "confidence", "type": "number"}, {"source": "remark", "target": "note", "type": "text"}], "skip_invalid": false}

@@ -1,99 +1,120 @@
 <div align="center">
 
-<h1>CsvColumnBridge</h1>
+<img src="assets/banner.zh-CN.svg" alt="CsvColumnBridge · 映射 CSV 列，逐条记录拒绝原因。" width="960">
 
-<p><strong>CSV 列映射与数据验证工作台</strong></p>
+**映射 CSV 列，逐条记录拒绝原因。**
 
-<p>显式类型 · 本地校验 · 电子表格安全导出</p>
+<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
 
-<p>
-  <a href="https://github.com/llwwx/CsvColumnBridge/actions/workflows/ci.yml"><img src="https://github.com/llwwx/CsvColumnBridge/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 22+ for development"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-0BSD-475569?style=flat-square" alt="0BSD license"></a>
-  <img src="https://img.shields.io/badge/offline-local%20first-0D9488?style=flat-square" alt="Offline, local first">
-</p>
+[English](README.md) · **简体中文** · [下载 ZIP](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/CsvColumnBridge/actions/workflows/ci.yml) · [反馈问题](https://github.com/llwwx/CsvColumnBridge/issues)
 
-<p><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip">下载源码 ZIP</a> · <a href="examples/">示例</a> · <a href="tests/">测试</a></p>
-
-<img src="assets/demo.png" alt="CSV 列映射与数据验证工作台" width="900">
+[使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
 
-## 在 CSV 进入下游流程前发现问题
+## 使用场景
 
-业务或科研数据导出中，带引号的逗号、跨行字段、列名错配和静默数值舍入都可能导致误读。CsvColumnBridge 将列映射和转换策略显式化，并记录未通过校验的数据行。
+表格看起来整齐，导入下游系统时依然可能出错。这里既有自由文本和小数分数，也有必须按文本保留的编号。
 
-| 能力 | 输出 |
-|---|---|
-| 显式列结构 | 按源列 → 目标列选择、重命名、排序 |
-| 类型转换 | 文本、有限数值和精确安全整数 |
-| 数据校验 | 无效记录序号及具体原因 |
-| 导出策略 | 发现错误时阻止导出，或仅导出合法记录 |
-| 本地处理 | CSV 文件和 JSON 报告，无需上传、账号或运行时依赖 |
+- 按逗号直接切分会让带引号的备注错列。
+- 单元格内的换行会让物理行号与记录号错位。
+- 浮点舍入可能让小数看起来像整数。
 
-## 一分钟上手
+<img src="assets/concept.zh-CN.svg" alt="允许跳过无效行后，报告仍保留错误记录。" width="960">
 
-1. [下载源码 ZIP](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip) 并解压。
-2. 用现代浏览器打开解压后的 `index.html`。GitHub 文件预览仅展示源码，不能直接运行页面。
-3. 选择示例、在原始 CSV 编辑器中粘贴内容并点击 **Use CSV text**，或载入 JSON 文件。修改映射并点击 **Analyze**。
-4. 使用 **Download artifact** 保存转换后的 CSV，使用 **Download report** 保存校验报告。
+## 快速开始
 
-浏览器运行不需要 Node.js、服务器、API 密钥或 GPU。Node.js 22+ 仅用于开发及程序化调用。
+1. [下载并解压 ZIP](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip)，在解压目录内双击 [index.html](index.html)。页面可独立离线运行，无需安装 Node.js、注册账号或启动服务器。
+2. 选择 **Example B**。第 2 条记录转换失败，第 3 条仍可导出到 `mapped.csv`，疑似公式的备注前会加单引号。将 `skip_invalid` 改为 `false` 再运行即可阻止导出。粘贴新 CSV 后点击 **Use CSV text**。
+3. 用 **Open local JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。有可导出的结果时，点击 **Download artifact** 另存 `mapped.csv`。
 
-## 可复现实例
+[示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
-打开[干净样例](examples/fixture.json)，或在 JSON 编辑器粘贴：
+<img src="assets/demo.zh-CN.svg" alt="Node.js · variant.json · 通过校验的记录 · 示例 B" width="960">
+
+## 计算方法
+
+解析器识别引号、双引号转义和字段内换行。表头是第 1 条记录，转换错误从第 2 条逻辑记录开始编号。引号未闭合或映射无效会中止整次分析。
+
+`safe` 模式会为去掉前导空白后以公式符号开头，或原本以制表符、换行符开头的文本和表头添加单引号。转义后重名须重新命名。`raw` 模式按原文导出，便于程序导入。
+
+示例 A 把 `sample,score,remark` 映射到 `id,confidence,note`。两条记录均通过校验，第一条备注含逗号，第二条含换行。
+
+在仓库根目录使用 Node.js 22 或以上版本运行以下命令。
+
+```sh
+node -p "JSON.stringify(require('./core.cjs').analyze(require('./examples/fixture.json'), 'safe').summary)"
+```
+
+可把以下代码保存为仓库根目录的 `check.cjs`，运行 `node check.cjs` 接入 CI。断言针对示例 A，换数据时应相应调整。
+
+```js
+const { analyze } = require('./core.cjs');
+const data = require('./examples/fixture.json');
+const r = analyze(data, 'safe');
+console.log(r.summary);
+if (r.summary.invalid !== 0 || !r.summary.export_ready) process.exitCode = 1;
+```
+
+## 输入与输出
+
+| 字段 | 约束 |
+| --- | --- |
+| `csv` | 逗号分隔，表头非空且唯一，支持 CRLF 或 LF，至多 2,000,000 个 UTF-16 码元、50,000 条数据记录。 |
+| `mappings` | 按导出顺序列明 `source`、唯一 `target` 和 `type`。类型可为 `text`、有限 `number` 或精确安全整数 `integer`。 |
+| `skip_invalid` | 布尔值。设为 `true` 时只导出有效行。 |
+
+**Text output policy** · `safe` · `raw`. 网页初始值为 `'safe'`，API 默认值为 `'safe'`。
+
+示例 A 是完整的输入对象。调用 `analyze` 时把控件值作为第二个参数传入。
 
 ```json
 {
-  "csv": "sample,score,remark\na,0.91,\"clear, bright\"\nb,0.72,\"two\nlines\"",
+  "csv": "sample,score,remark\r\na,0.91,\"clear, bright\"\r\nb,0.72,\"two\nlines\"",
   "mappings": [
-    {"source": "sample", "target": "id", "type": "text"},
-    {"source": "score", "target": "confidence", "type": "number"},
-    {"source": "remark", "target": "note", "type": "text"}
+    {
+      "source": "sample",
+      "target": "id",
+      "type": "text"
+    },
+    {
+      "source": "score",
+      "target": "confidence",
+      "type": "number"
+    },
+    {
+      "source": "remark",
+      "target": "note",
+      "type": "text"
+    }
   ],
   "skip_invalid": false
 }
 ```
 
-输出列为 `id, confidence, note`，**2 条记录均有效**，正确保留引号字段中的逗号和换行。[异常样例](examples/variant.json) 同时包含无效数值及公式样文本：
+[预期报告](examples/fixture.report.json) 的版本为 `schema_version: 1`，包含 `summary`、`details` 和 `artifact`。`details` 包含表头、有效行和错误。两张预览表各显示至多 30 行。允许导出时 `artifact` 包含全字段加引号的 CRLF CSV，否则为 `null`。
 
-| 样例 | 有效/总记录 | 无效 | 导出 |
-|---|---:|---:|---|
-| 干净 | 2 / 2 | 0 | 可导出 |
-| 异常（跳过无效） | 1 / 2 | 1 | 只导出有效记录 |
-| 异常（禁止无效） | 1 / 2 | 1 | 阻止导出 |
+## 适用边界
 
-表中数值为随仓库提供的合成样例实际输出，并非性能吞吐量测试。
+工具按声明类型校验，不执行公式。各表格软件的导入规则有差异，打开外部数据前请复核文本。浮点数存在精度限制，长编号宜保留为文本。
 
-## 输入约定与安全导出
+示例使用合成数据。浏览器打开的文件上限为 3,000,000 字节。输入在当前标签页内处理，导出的报告可能包含输入值。请使用唯一的 JSON 键和有限数值。编辑器使用 JavaScript 的 `JSON.parse`，重复键只保留最后一个值。
 
-- `csv`：逗号分隔文本，支持 CRLF/LF、双引号转义；首行为非空且唯一的列名。
-- `mappings`：有序映射对象数组，字段包括 `source`、`target`、`type`，类型为 `text`、`number`、`integer`；目标列名不得重复。
-- `skip_invalid`：布尔值。整个 CSV 无法解析或映射非法时直接拒绝；单行错误按逻辑记录编号报告，首条数据记录编号为 2。
-- 电子表格安全模式会对公式样文本及前导控制换行加单引号，并拒绝转义后目标列重名。原始模式保留文本，适合机器处理，不适合直接导入不可信电子表格。
-- 整数映射支持数学意义上精确的十进制安全整数及指数写法，拒绝舍入后成为整数的非整数；普通数值采用 JavaScript 浮点语义。
+## 开发验证
 
-工具不推断数据类型、不计算公式，也不是 Excel 工作簿格式校验器。安全模式是一种防护措施，不保证所有表格导入器均具有相同行为。
+[CI](.github/workflows/ci.yml) 覆盖 Linux、Windows、macOS 及 Node.js 22、24，无需安装第三方包。
 
-## Node.js 程序化调用
-
-在解压后的仓库目录运行：
-
-```bash
-node -e "const {analyze}=require('./core.cjs'); console.log(analyze(require('./examples/fixture.json')).summary)"
-```
-
-`analyze(input, mode = "safe")` 返回 `schema_version`、`summary`、`details` 与 `artifact`，导出受阻时后者为 null，否则包含文件名、MIME 类型和内容。
-
-## 开发与验证
-
-```bash
+```sh
 npm test
 npm run build
+git diff --exit-code -- index.html
 npm pack --dry-run
 ```
 
-可分发 HTML 内嵌 `core.cjs` 与 UI 源码，修改源码后重新构建。测试覆盖引号字段、导出策略、精确整数、公式样文本、转义后列名冲突及确定性结果。[持续集成](.github/workflows/ci.yml) 在 Linux、Windows 和 macOS 上测试 Node.js 22、24，核对生成的 HTML 与打包内容。
+修改 [core.cjs](core.cjs) 或 [src](src/) 后，重新生成并一同提交 [index.html](index.html)。在干净的检出目录运行上述检查，可发现生成页与源码不同步的问题。反馈问题时请附最小合成示例。
 
-欢迎通过 [Issues](https://github.com/llwwx/CsvColumnBridge/issues) 提供最小可复现数据和映射（优先合成样例或脱敏数据）。参阅[贡献指南](CONTRIBUTING.md)、[变更记录](CHANGELOG.md)和 [0BSD 许可证](LICENSE)。
+[测试](tests/) · [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
+
+## 许可
+
+[0BSD](LICENSE)

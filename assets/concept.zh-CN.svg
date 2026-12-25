@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title" lang="zh-CN">
+<title id="title">同一个无效分数，两种导出策略 允许跳过无效行后，报告仍保留错误记录。</title>
+<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="344" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
+<text x="34" y="45" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26.00" font-weight="650" letter-spacing="0" fill="#f6f9ff">同一个无效分数，两种导出策略</text>
+<path d="M35 62L925 62" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<path d="M35 285L925 285" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<rect x="35" y="307" width="4" height="16" rx="2" fill="#8ac7ff" stroke="none" opacity="1"/>
+<text x="52" y="321" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">允许跳过无效行后，报告仍保留错误记录。</text>
+<rect x="37" y="80" width="887" height="33" rx="5" fill="#192f48" stroke="none" opacity="1"/>
+<text x="50" y="102" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15.00" font-weight="600" letter-spacing="0" fill="#9db3ce">记录</text>
+<text x="156.44" y="102" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15.00" font-weight="600" letter-spacing="0" fill="#9db3ce">score</text>
+<text x="262.88" y="102" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15.00" font-weight="600" letter-spacing="0" fill="#9db3ce">转换结果</text>
+<text x="458.02" y="102" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15.00" font-weight="600" letter-spacing="0" fill="#9db3ce">skip_invalid = false</text>
+<text x="697.51" y="102" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15.00" font-weight="600" letter-spacing="0" fill="#9db3ce">skip_invalid = true</text>
+<path d="M37 161L924 161" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<text x="50" y="143" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">2</text>
+<text x="156.44" y="143" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" font-weight="400" letter-spacing="0" fill="#ff9a9d">no</text>
+<text x="262.88" y="143" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" font-weight="400" letter-spacing="0" fill="#ff9a9d">非数值</text>
+<text x="458.02" y="143" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" font-weight="400" letter-spacing="0" fill="#ffbf81">禁止导出</text>
+<text x="697.51" y="143" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" font-weight="400" letter-spacing="0" fill="#9db3ce">跳过此行</text>
+<path d="M37 209L924 209" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<text x="50" y="191" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">3</text>
+<text x="156.44" y="191" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="400" letter-spacing="0" fill="#8ac7ff">0.72</text>
+<text x="262.88" y="191" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" font-weight="400" letter-spacing="0" fill="#8ac7ff">有效</text>
+<text x="458.02" y="191" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" font-weight="400" letter-spacing="0" fill="#ffbf81">禁止导出</text>
+<text x="697.51" y="191" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.00" font-weight="400" letter-spacing="0" fill="#8ac7ff">保留此行</text>
+<text x="49" y="254" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="18.00" font-weight="600" letter-spacing="0" fill="#9db3ce">mapped.csv</text>
+<text x="250" y="254" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="20.00" font-weight="500" letter-spacing="0" fill="#8ac7ff">"b","0.72","'=1+1"</text>
+</svg>

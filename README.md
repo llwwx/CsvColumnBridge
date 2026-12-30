@@ -1,22 +1,26 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="CsvColumnBridge · Map columns and keep a record of rejected rows." width="730">
-
-**Map columns and keep a record of rejected rows.**
-
-<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.svg" width="100%" alt="CsvColumnBridge · Trace each column to its destination.">
 
 **English** · [简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/CsvColumnBridge/actions/workflows/ci.yml) · [Issues](https://github.com/llwwx/CsvColumnBridge/issues)
+
+**Map CSV headers to a typed schema, trace rejected rows and export spreadsheet-safe text offline.**
+
+</div>
+
+> **One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example B · Invalid score**. Everything runs offline.
+>
+> Before importing a spreadsheet, map `score` to numeric `confidence`. Example A exports both rows, including a quoted line break. In Example B, `no` fails on record **2** and the other row’s `=1+1` receives a leading apostrophe in safe mode.
+
+Supply a comma-separated header and explicit types. The tool does not evaluate formulas. [See the input](examples/variant.json) · [Check the result](examples/mapping-audit.json)
+
+<a href="assets/demo.png"><img src="assets/demo.png" alt="CSV fields sample, score and remark mapped to id, confidence and note." width="100%"></a>
+
+<div align="center">
 
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
-
-**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example B**. The page runs locally in your browser.
-
-Before importing a spreadsheet, map `score` to numeric `confidence`. Example A exports both rows, including a quoted line break. In Example B, `no` fails on record **2** and the other row’s `=1+1` receives a leading apostrophe in safe mode.
-
-Supply a comma-separated header and explicit types. The tool does not evaluate formulas. [See the input](examples/variant.json) · [Check the result](examples/mapping-audit.json)
 
 ## Why it helps
 
@@ -32,7 +36,9 @@ A clean-looking spreadsheet can hide a broken downstream import. Here the source
 
 1. [Download and extract the ZIP](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip). Open [index.html](index.html) **from the extracted folder**. The single page runs offline without Node.js, an account or a server.
 2. Try **Example B**. Record 2 fails conversion. Record 3 remains in `mapped.csv` with its formula-like note prefixed by an apostrophe. Flip `skip_invalid` to `false` and run again to block CSV export. To paste another CSV, click **Use CSV text**.
-3. Use **Open local JSON** or expand **Advanced JSON input** and edit the JSON, then click **Analyze**. **Download report** saves `report.json`. **Download artifact** saves `mapped.csv` when available.
+3. Use **Open JSON** or expand **Advanced JSON input** and edit the JSON, then click **Analyze**. **Download report** saves `report.json`. **Export CSV** saves `mapped.csv` when available.
+
+**Reading the view** · Follow the arrows from a source column to its output type. Switch to **Example B** and compare the rejected score with the note that will be escaped on export.
 
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
@@ -119,6 +125,8 @@ The parser checks explicit types and never evaluates formulas. Spreadsheet impor
 The examples are synthetic. Files opened in the browser are limited to 3,000,000 bytes. Data stays in the tab until you save a report. Reports may contain your input values. Use distinct JSON keys and finite numbers. The editor uses JavaScript `JSON.parse` and duplicate keys keep the last value.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) covers Node.js 22 and 24 on Linux, Windows and macOS. No packages are required.
 

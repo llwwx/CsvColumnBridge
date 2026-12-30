@@ -1,22 +1,26 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="CsvColumnBridge · 映射 CSV 列，逐条记录拒绝原因。" width="730">
-
-**映射 CSV 列，逐条记录拒绝原因。**
-
-<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.zh-CN.svg" width="100%" alt="CsvColumnBridge · 每一列，都有去向。">
 
 [English](README.md) · **简体中文** · [下载 ZIP](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/CsvColumnBridge/actions/workflows/ci.yml) · [反馈问题](https://github.com/llwwx/CsvColumnBridge/issues)
+
+**离线映射 CSV 列名和数据类型，定位被拒的行，导出适合电子表格的文本。**
+
+</div>
+
+> **1 分钟上手** · [下载并解压](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example B · Invalid score**。全程离线。
+>
+> 导入表格前，将 `score` 映射为数值列 `confidence`。示例 A 保留带引号的换行并导出两行。示例 B 的第 **2** 条记录因 `no` 转换失败，另一行的 `=1+1` 在安全模式下加上前置单引号。
+
+需要逗号分隔的表头和显式类型，工具不执行公式。 [查看输入](examples/variant.json) · [核对结果](examples/mapping-audit.json)
+
+<a href="assets/demo.png"><img src="assets/demo.png" alt="CSV 的 sample、score、remark 分别映射到 id、confidence、note。" width="100%"></a>
+
+<div align="center">
 
 [使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
-
-**1 分钟上手** · [下载并解压](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example B**。全程在浏览器本地运行。
-
-导入表格前，将 `score` 映射为数值列 `confidence`。示例 A 保留带引号的换行并导出两行。示例 B 的第 **2** 条记录因 `no` 转换失败，另一行的 `=1+1` 在安全模式下加上前置单引号。
-
-需要逗号分隔的表头和显式类型，工具不执行公式。 [查看输入](examples/variant.json) · [核对结果](examples/mapping-audit.json)
 
 ## 使用场景
 
@@ -32,7 +36,9 @@
 
 1. [下载并解压 ZIP](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip)，在解压目录内双击 [index.html](index.html)。页面可独立离线运行，无需安装 Node.js、注册账号或启动服务器。
 2. 选择 **Example B**。第 2 条记录转换失败，第 3 条仍可导出到 `mapped.csv`，疑似公式的备注前会加单引号。将 `skip_invalid` 改为 `false` 再运行即可阻止导出。粘贴新 CSV 后点击 **Use CSV text**。
-3. 用 **Open local JSON** 载入本地 JSON，也可展开 **Advanced JSON input** 修改输入。点击 **Analyze**，再用 **Download report** 保存 `report.json`。有可导出的结果时，点击 **Download artifact** 另存 `mapped.csv`。
+3. 用 **Open JSON** 载入本地 JSON，也可展开 **Advanced JSON input** 修改输入。点击 **Analyze**，再用 **Download report** 保存 `report.json`。有可导出的结果时，点击 **Export CSV** 另存 `mapped.csv`。
+
+**读图提示** · 顺着连线核对原始列和目标类型。切换至 **Example B**，对照未通过的分数和导出时会被转义的备注。
 
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
@@ -119,6 +125,8 @@ if (r.summary.invalid !== 0 || !r.summary.export_ready) process.exitCode = 1;
 示例使用合成数据。浏览器打开的文件上限为 3,000,000 字节。输入在当前标签页内处理，导出的报告可能包含输入值。请使用唯一的 JSON 键和有限数值。编辑器使用 JavaScript 的 `JSON.parse`，重复键只保留最后一个值。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) 覆盖 Linux、Windows、macOS 及 Node.js 22、24，无需安装第三方包。
 

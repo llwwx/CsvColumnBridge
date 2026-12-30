@@ -1,36 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title" lang="zh-CN">
-<title id="title">CsvColumnBridge · 映射 CSV 列，逐条记录拒绝原因。</title>
-<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
-<rect x="0" y="0" width="960" height="280" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
-<path d="M555 0L429 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M587 0L461 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M619 0L493 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M651 0L525 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M683 0L557 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M715 0L589 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M747 0L621 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M779 0L653 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M811 0L685 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M843 0L717 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M875 0L749 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M907 0L781 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M939 0L813 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M971 0L845 280" stroke="#8ac7ff13" stroke-width="1" stroke-dasharray="none"/>
-<rect x="38" y="40" width="25" height="5" rx="2" fill="#8ac7ff" stroke="none" opacity="1"/>
-<text x="76" y="48" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="700" letter-spacing="1.35" fill="#8ac7ff">数据整理</text>
-<text x="36" y="120" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="50.00" font-weight="700" letter-spacing="-1.4" fill="#f6f9ff">CsvColumnBridge</text>
-<text x="39" y="166" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">映射 CSV 列，逐条记录拒绝原因。</text>
-<rect x="40" y="205" width="110" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="95" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">CSV → CSV</text>
-<rect x="161" y="205" width="86" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="204" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">显式类型</text>
-<rect x="258" y="205" width="86" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="301" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">本地导出</text>
-<rect x="604" y="33" width="320" height="213" rx="14" fill="#0a1727" stroke="#36536e" opacity="1"/>
-<circle cx="632" cy="62" r="5" fill="#8ac7ff"/>
-<text x="648" y="67" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="1" fill="#9db3ce">示例  /  B</text>
-<text x="627" y="136" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="49.00" font-weight="700" letter-spacing="0" fill="#8ac7ff">1 / 2</text>
-<text x="629" y="168" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">通过校验的记录 · 示例 B</text>
-<path d="M629 187L898 187" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="630" y="220" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="15.00" font-weight="400" letter-spacing="0" fill="#9db3ce">variant.json</text>
+<title id="title">CsvColumnBridge · 每一列，都有去向。</title>
+<defs></defs>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#083C34" stroke="none" stroke-width="1" opacity="1"/>
+<circle cx="776" cy="131" r="235" fill="#0F5040" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M550 0L550 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M574 0L574 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M598 0L598 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M622 0L622 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M646 0L646 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M670 0L670 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M694 0L694 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M718 0L718 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M742 0L742 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M766 0L766 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M790 0L790 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M814 0L814 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M838 0L838 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M862 0L862 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M886 0L886 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M910 0L910 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M934 0L934 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M958 0L958 280" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M550 0L960 0" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M550 24L960 24" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M550 48L960 48" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M550 72L960 72" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M550 96L960 96" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M550 120L960 120" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M550 144L960 144" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M550 168L960 168" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M550 192L960 192" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M550 216L960 216" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M550 240L960 240" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<path d="M550 264L960 264" fill="none" stroke="#E6FCF0" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.07"/>
+<rect x="582" y="50" width="115" height="46" rx="5" fill="#052E28" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="582" y="45" width="115" height="46" rx="5" fill="#AEF0BD" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M593 61L602 61" fill="none" stroke="#083C34" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M593 68L602 68" fill="none" stroke="#083C34" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M593 75L602 75" fill="none" stroke="#083C34" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="611" y="73" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="16" font-weight="600" letter-spacing="0" fill="#083C34" xml:space="preserve" style="white-space:pre;">sample</text>
+<path d="M697 68 H765" fill="none" stroke="#AEF0BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M757 63 l8 5 -8 5" fill="none" stroke="#AEF0BD" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="775" y="45" width="143" height="46" rx="5" fill="#083C34" stroke="#AEF0BD" stroke-width="1" opacity="1"/>
+<text x="792" y="73" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="16" font-weight="600" letter-spacing="0" fill="#AEF0BD" xml:space="preserve" style="white-space:pre;">id</text>
+<rect x="610" y="122" width="115" height="46" rx="5" fill="#052E28" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="610" y="117" width="115" height="46" rx="5" fill="#FFC188" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M621 133L630 133" fill="none" stroke="#083C34" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M621 140L630 140" fill="none" stroke="#083C34" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M621 147L630 147" fill="none" stroke="#083C34" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="639" y="145" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="16" font-weight="600" letter-spacing="0" fill="#083C34" xml:space="preserve" style="white-space:pre;">score</text>
+<path d="M725 140 H765" fill="none" stroke="#FFC188" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M757 135 l8 5 -8 5" fill="none" stroke="#FFC188" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="775" y="117" width="143" height="46" rx="5" fill="#083C34" stroke="#FFC188" stroke-width="1" opacity="1"/>
+<text x="792" y="145" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="16" font-weight="600" letter-spacing="0" fill="#FFC188" xml:space="preserve" style="white-space:pre;">confidence</text>
+<rect x="569" y="194" width="115" height="46" rx="5" fill="#052E28" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="569" y="189" width="115" height="46" rx="5" fill="#C4BBFA" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M580 205L589 205" fill="none" stroke="#083C34" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M580 212L589 212" fill="none" stroke="#083C34" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M580 219L589 219" fill="none" stroke="#083C34" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="598" y="217" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="16" font-weight="600" letter-spacing="0" fill="#083C34" xml:space="preserve" style="white-space:pre;">remark</text>
+<path d="M684 212 H765" fill="none" stroke="#C4BBFA" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M757 207 l8 5 -8 5" fill="none" stroke="#C4BBFA" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="775" y="189" width="143" height="46" rx="5" fill="#083C34" stroke="#C4BBFA" stroke-width="1" opacity="1"/>
+<text x="792" y="217" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="16" font-weight="600" letter-spacing="0" fill="#C4BBFA" xml:space="preserve" style="white-space:pre;">note</text>
+<g transform="translate(39 27) scale(0.92)" color="#9AEDBD" fill="none" stroke="#9AEDBD" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="11" height="22" rx="2"/><rect x="18" y="5" width="11" height="22" rx="2"/><path d="M3 12H9M23 20H29M7 20H15L21 12H25"/><circle cx="7" cy="20" r="1"/><circle cx="25" cy="12" r="1"/></g>
+<text x="82" y="48" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="15" font-weight="650" letter-spacing="2" fill="#9AEDBD" xml:space="preserve" style="white-space:pre;">数据准备</text>
+<text x="38" y="128" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="55" font-weight="680" letter-spacing="-1.6" fill="#F4FFF6" xml:space="preserve" style="white-space:pre;">CsvColumnBridge</text>
+<text x="41" y="171" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="24" font-weight="400" letter-spacing="0" fill="#D1E7DB" xml:space="preserve" style="white-space:pre;">每一列，都有去向。</text>
+<path d="M42 212L78 212" fill="none" stroke="#9AEDBD" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="42" y="248" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="15" font-weight="500" letter-spacing="0" fill="#D1E7DB" xml:space="preserve" style="white-space:pre;">未通过的记录</text>
+<text x="234" y="248" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="17" font-weight="600" letter-spacing="0" fill="#9AEDBD" xml:space="preserve" style="white-space:pre;">1 / 2</text>
 </svg>

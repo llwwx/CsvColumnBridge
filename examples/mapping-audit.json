@@ -1,0 +1,27 @@
+{
+  "unmapped": [],
+  "width_errors": 0,
+  "columns": [
+    {
+      "source": "sample",
+      "target": "id",
+      "invalid": 0,
+      "first_invalid": null,
+      "escaped": 0
+    },
+    {
+      "source": "score",
+      "target": "confidence",
+      "invalid": 1,
+      "first_invalid": 2,
+      "escaped": 0
+    },
+    {
+      "source": "remark",
+      "target": "note",
+      "invalid": 0,
+      "first_invalid": null,
+      "escaped": 1
+    }
+  ]
+}

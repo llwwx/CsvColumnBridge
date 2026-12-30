@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="CsvColumnBridge · 映射 CSV 列，逐条记录拒绝原因。" width="960">
+<img src="assets/banner.zh-CN.svg" alt="CsvColumnBridge · 映射 CSV 列，逐条记录拒绝原因。" width="730">
 
 **映射 CSV 列，逐条记录拒绝原因。**
 
@@ -11,6 +11,12 @@
 [使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
+
+**1 分钟上手** · [下载并解压](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example B**。全程在浏览器本地运行。
+
+导入表格前，将 `score` 映射为数值列 `confidence`。示例 A 保留带引号的换行并导出两行。示例 B 的第 **2** 条记录因 `no` 转换失败，另一行的 `=1+1` 在安全模式下加上前置单引号。
+
+需要逗号分隔的表头和显式类型，工具不执行公式。 [查看输入](examples/variant.json) · [核对结果](examples/mapping-audit.json)
 
 ## 使用场景
 
@@ -26,11 +32,23 @@
 
 1. [下载并解压 ZIP](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip)，在解压目录内双击 [index.html](index.html)。页面可独立离线运行，无需安装 Node.js、注册账号或启动服务器。
 2. 选择 **Example B**。第 2 条记录转换失败，第 3 条仍可导出到 `mapped.csv`，疑似公式的备注前会加单引号。将 `skip_invalid` 改为 `false` 再运行即可阻止导出。粘贴新 CSV 后点击 **Use CSV text**。
-3. 用 **Open local JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。有可导出的结果时，点击 **Download artifact** 另存 `mapped.csv`。
+3. 用 **Open local JSON** 载入本地 JSON，也可展开 **Advanced JSON input** 修改输入。点击 **Analyze**，再用 **Download report** 保存 `report.json`。有可导出的结果时，点击 **Download artifact** 另存 `mapped.csv`。
 
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
 <img src="assets/demo.zh-CN.svg" alt="Node.js · variant.json · 通过校验的记录 · 示例 B" width="960">
+
+### 逐列核查转换情况
+
+在 **Example B** 下点击 **Save mapping-audit.json**，即可单独下载[示例明细](examples/mapping-audit.json)。**Download report** 仍导出原版 v1 报告。
+
+审计会统计同一行中每个转换失败的单元格，原报告仍仅列该行首个失败原因。列统计包括列数正确但被拒绝的记录。列数不符的记录单列。数据记录从表头后的第 2 条起算，引号内换行仍算同一条。`escaped` 只计拒绝整行之前转义的文本单元格。
+
+用 Node.js 22 或更高版本在仓库根目录调用 `auditMappings`，核对示例 B 的 `columns[1].first_invalid`，预期输出 `2`。
+
+```sh
+node -p "require('./core.cjs').auditMappings(require('./examples/variant.json')).columns[1].first_invalid"
+```
 
 ## 计算方法
 

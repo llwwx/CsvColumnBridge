@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="CsvColumnBridge · Map columns and keep a record of rejected rows." width="960">
+<img src="assets/banner.svg" alt="CsvColumnBridge · Map columns and keep a record of rejected rows." width="730">
 
 **Map columns and keep a record of rejected rows.**
 
@@ -11,6 +11,12 @@
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
+
+**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example B**. The page runs locally in your browser.
+
+Before importing a spreadsheet, map `score` to numeric `confidence`. Example A exports both rows, including a quoted line break. In Example B, `no` fails on record **2** and the other row’s `=1+1` receives a leading apostrophe in safe mode.
+
+Supply a comma-separated header and explicit types. The tool does not evaluate formulas. [See the input](examples/variant.json) · [Check the result](examples/mapping-audit.json)
 
 ## Why it helps
 
@@ -26,11 +32,23 @@ A clean-looking spreadsheet can hide a broken downstream import. Here the source
 
 1. [Download and extract the ZIP](https://github.com/llwwx/CsvColumnBridge/archive/refs/heads/main.zip). Open [index.html](index.html) **from the extracted folder**. The single page runs offline without Node.js, an account or a server.
 2. Try **Example B**. Record 2 fails conversion. Record 3 remains in `mapped.csv` with its formula-like note prefixed by an apostrophe. Flip `skip_invalid` to `false` and run again to block CSV export. To paste another CSV, click **Use CSV text**.
-3. Use **Open local JSON** or edit the JSON directly, then click **Analyze**. **Download report** saves `report.json`. **Download artifact** saves `mapped.csv` when available.
+3. Use **Open local JSON** or expand **Advanced JSON input** and edit the JSON, then click **Analyze**. **Download report** saves `report.json`. **Download artifact** saves `mapped.csv` when available.
 
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
 <img src="assets/demo.svg" alt="Node.js · variant.json · Valid records · Example B" width="960">
+
+### Column audit
+
+On **Example B**, click **Save mapping-audit.json** for the [separate diagnostic file](examples/mapping-audit.json). **Download report** still exports the original v1 report.
+
+The audit counts every failed conversion, even in a row with several errors. The legacy report still shows the first reason per row. Counts include rejected rows of the right width. Wrong-width rows are separate. Records start at 2 after the header and quoted line breaks stay within one record. `escaped` counts text cells only, before row rejection.
+
+From the project root with Node.js 22 or newer, check `columns[1].first_invalid` for Example B using `auditMappings`. Expected output is `2`.
+
+```sh
+node -p "require('./core.cjs').auditMappings(require('./examples/variant.json')).columns[1].first_invalid"
+```
 
 ## How it works
 

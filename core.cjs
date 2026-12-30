@@ -120,7 +120,8 @@ function exactInteger(text, n) {
   } else whole = digits + "0".repeat(shift);
   return whole.length <= 16 && BigInt((m[1] === "-" ? "-" : "") + whole) === BigInt(n);
 }
-function analyze(d, mode = "safe") {
+function convert(d, mode = "safe") {
+  need(d && typeof d === "object", "Expected CSV and mappings");
   const rr = parseCSV(d.csv);
   need(
     rr.length > 0 &&
@@ -130,15 +131,19 @@ function analyze(d, mode = "safe") {
     "Invalid policy or CSV rows",
   );
   const h = rr.shift(),
-    maps = d.mappings;
+    maps = d.mappings,
+    headerNames = new Set(h);
   need(
     h.every(str) &&
-      new Set(h).size === h.length &&
+      headerNames.size === h.length &&
       Array.isArray(maps) &&
       maps.length > 0 &&
+      Array.from(maps, (m, i) => m != null && Object.hasOwn(maps, i)).every(Boolean) &&
       maps.every(
         (m) =>
-          h.includes(m.source) && str(m.target) && ["text", "integer", "number"].includes(m.type),
+          headerNames.has(m.source) &&
+          str(m.target) &&
+          ["text", "integer", "number"].includes(m.type),
       ) &&
       new Set(maps.map((m) => m.target)).size === maps.length,
     "Invalid headers/mapping",
@@ -151,39 +156,63 @@ function analyze(d, mode = "safe") {
     new Set(headers).size === headers.length,
     "Target headers collide after spreadsheet-safe escaping; rename a target or use raw mode",
   );
-  const sourceIndices = maps.map((m) => h.indexOf(m.source));
+  const indices = new Map(h.map((name, i) => [name, i]));
+  const sourceIndices = maps.map((m) => indices.get(m.source));
+  const used = new Set(sourceIndices);
+  const audit = {
+    unmapped: h.filter((_, i) => !used.has(i)),
+    width_errors: 0,
+    columns: maps.map((m, j) => ({
+      source: m.source,
+      target: headers[j],
+      invalid: 0,
+      first_invalid: null,
+      escaped: 0,
+    })),
+  };
   for (let i = 0; i < rr.length; i++) {
     const r = rr[i];
-    try {
-      need(r.length === h.length, "Column count");
-      output.push(
-        maps.map((m, j) => {
-          let v = r[sourceIndices[j]];
-          if (m.type === "text") return protect(v);
-          need(
-            v.trim() !== "" && /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(v.trim()),
-            "Invalid number: " + m.source,
-          );
-          const n = Number(v);
-          need(
-            finite(n) && (m.type !== "integer" || exactInteger(v.trim(), n)),
-            "Invalid numeric value",
-          );
-          return n;
-        }),
-      );
-    } catch (e) {
-      errors.push({ record: i + 2, reason: e.message });
+    if (r.length !== h.length) {
+      audit.width_errors++;
+      errors.push({ record: i + 2, reason: "Column count" });
+      continue;
     }
+    // Keep the legacy first error per row but audit every mapped cell.
+    const row = [];
+    let reason = null;
+    for (const [j, m] of maps.entries()) {
+      const raw = r[sourceIndices[j]];
+      const column = audit.columns[j];
+      if (m.type === "text") {
+        const value = protect(raw);
+        if (value !== raw) column.escaped++;
+        row.push(value);
+        continue;
+      }
+      const text = raw.trim();
+      const number = Number(text);
+      const decimal = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(text);
+      if (!decimal || !finite(number) || (m.type === "integer" && !exactInteger(text, number))) {
+        column.invalid++;
+        column.first_invalid ??= i + 2;
+        reason ??= decimal ? "Invalid numeric value" : "Invalid number: " + m.source;
+      } else row.push(number);
+    }
+    if (reason) errors.push({ record: i + 2, reason });
+    else output.push(row);
   }
   const canExport = d.skip_invalid || !errors.length;
-  return result(
+  const report = result(
     { records: rr.length, valid: output.length, invalid: errors.length, export_ready: canExport },
     { headers, rows: output, errors },
     canExport
       ? { name: "mapped.csv", type: "text/csv", content: csvOut([headers, ...output]) }
       : null,
   );
+  return { report, audit };
+}
+function analyze(data, mode) {
+  return convert(data, mode).report;
 }
 function render(r) {
   return (
@@ -195,4 +224,37 @@ function render(r) {
   );
 }
 
-if (typeof module !== "undefined") module.exports = { analyze, render, parseCSV, csvOut };
+function auditMappings(d, mode) {
+  return convert(d, mode).audit;
+}
+function renderAudit(a) {
+  const invalid = a.columns.reduce((n, c) => n + c.invalid, 0);
+  const escaped = a.columns.reduce((n, c) => n + c.escaped, 0);
+  return (
+    '<div class="insight"><strong>' +
+    invalid +
+    "</strong> invalid cells · " +
+    a.width_errors +
+    " malformed rows" +
+    '<span class="accent">' +
+    escaped +
+    " text escapes</span></div>" +
+    table(
+      ["Source", "Export header", "Invalid", "First record", "Escaped"],
+      a.columns
+        .slice(0, 40)
+        .map((c) => [c.source, c.target, c.invalid, c.first_invalid, c.escaped]),
+    ) +
+    '<p class="helper">' +
+    (a.columns.length > 40 ? "First 40 columns shown. " : "") +
+    (a.unmapped.length
+      ? "Unused input headers · " +
+        esc(a.unmapped.slice(0, 20).join(", ")) +
+        (a.unmapped.length > 20 ? "…" : "")
+      : "Every input column is mapped.") +
+    "</p>"
+  );
+}
+
+if (typeof module !== "undefined")
+  module.exports = { analyze, render, auditMappings, renderAudit, parseCSV, csvOut };
